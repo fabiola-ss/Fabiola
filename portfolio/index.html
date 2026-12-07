@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfólio — Criar Estúdio</title>
-<meta name="description" content="Sites entregues pela Criar Estúdio para empresas e profissionais de segmentos diferentes. Cada projeto criado do zero, no ar em até 2 dias úteis.">
+<meta name="description" content="Sites desenvolvidos pela Criar Estúdio para empresas e profissionais de diferentes segmentos.">
 <meta name="theme-color" content="#F3F1EC">
 <meta property="og:title" content="Portfólio — Criar Estúdio">
-<meta property="og:description" content="Sites entregues para construtora, advocacia, eventos, cursos e mentoria. Cada um feito do zero.">
+<meta property="og:description" content="Sites desenvolvidos para empresas e profissionais de diferentes segmentos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 
@@ -44,9 +44,14 @@ fbq('track','PageView');
 
 /* ==========================================================================
    PORTFÓLIO — Criar Estúdio
-   Mesmos tokens do site principal. O ritmo é que muda: a página de vendas
-   conduz ao CTA, esta aqui só mostra trabalho. Por isso cada projeto ocupa
-   uma faixa inteira, alternando o lado da imagem, sem nada competindo.
+
+   Portfólio de estúdio quase não tem texto: a peça é a imagem, e o que
+   acompanha é ficha técnica, não narração. Por isso aqui não há parágrafo
+   explicando o mercado do cliente nem justificando a variedade de nichos —
+   cada projeto entra em largura cheia, com três linhas de dado abaixo.
+
+   O preço também não aparece: isso é assunto da página de vendas. Aqui a
+   página só mostra trabalho e, no fim, encaminha para a conversa.
    ========================================================================== */
 :root{
   --bg:#F3F1EC; --dark:#141414; --lime:#D7FA3C; --brand:#6D5EF0;
@@ -56,9 +61,9 @@ fbq('track','PageView');
   --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --font-emphasis:'LPEmphasis',Georgia,'Times New Roman',serif;
   --font-mono:'LPMono',ui-monospace,'Roboto Mono',Menlo,Consolas,monospace;
-  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
-  --radius:24px; --radius-xl:32px;
-  --container:1180px; --gutter:24px;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px; --s9:128px;
+  --radius:20px; --radius-xl:32px;
+  --container:1120px; --gutter:24px;
   --transition:200ms ease-out;
 }
 @media (min-width:600px){:root{--gutter:40px}}
@@ -70,140 +75,117 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--font-body);font-size:clamp(.9375rem,.92rem + .11vw,1rem);
-  line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:clip;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;
 }
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:4px}
-
 .wrap{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
 
-.pular{
-  position:absolute;left:-9999px;top:0;z-index:50;background:var(--dark);color:#fff;
-  padding:12px 20px;border-radius:0 0 12px 0;
-}
+.pular{position:absolute;left:-9999px;top:0;z-index:50;background:var(--dark);color:#fff;
+  padding:12px 20px;border-radius:0 0 12px 0}
 .pular:focus{left:0}
 
 /* ---------- topo ---------- */
-.topo{
-  position:sticky;top:0;z-index:20;
-  background:rgba(243,241,236,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
+.topo{position:sticky;top:0;z-index:20;background:rgba(243,241,236,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
   min-height:68px;padding-block:12px}
-.marca img{height:38px;width:auto}
-.voltar{
-  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+.marca{display:inline-flex;align-items:center;min-height:44px}
+.marca img{height:36px;width:auto}
+.voltar{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:10px;
-  min-height:44px;transition:color var(--transition);
-}
+  min-height:44px;transition:color var(--transition)}
 .voltar:hover{color:var(--brand-text)}
 
-/* ---------- abertura ---------- */
+/* ---------- abertura: curta ---------- */
 .abertura{padding-block:var(--s8) var(--s7)}
-.etiqueta{
-  font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);display:inline-flex;align-items:center;gap:12px;margin-bottom:var(--s4);
-}
+@media (min-width:860px){.abertura{padding-block:var(--s9) var(--s8)}}
+.etiqueta{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);display:inline-flex;align-items:center;gap:12px;margin:0 0 var(--s4)}
 .etiqueta::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
-h1{
-  font-family:var(--font-heading);font-weight:700;letter-spacing:-.035em;line-height:1.04;
-  font-size:clamp(2.25rem,1.5rem + 3.6vw,4rem);margin:0 0 var(--s4);max-width:16ch;
-  text-wrap:balance;
-}
+h1{font-family:var(--font-heading);font-weight:700;letter-spacing:-.04em;line-height:1;
+  font-size:clamp(2.75rem,1.9rem + 4.2vw,5rem);margin:0 0 var(--s5);text-wrap:balance}
 em{font-family:var(--font-emphasis);font-style:italic;font-weight:400;color:var(--brand);letter-spacing:-.01em}
-.lead{font-size:clamp(1rem,.95rem + .3vw,1.1875rem);color:var(--muted);max-width:54ch;margin:0}
-
-.resumo{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6);
-  padding-top:var(--s5);border-top:1px solid var(--line)}
-.resumo div{flex:1 1 150px;min-width:0}
-.resumo b{display:block;font-family:var(--font-heading);font-weight:700;
-  font-size:clamp(1.5rem,1.28rem + 1.1vw,2rem);letter-spacing:-.03em;line-height:1.1}
-.resumo span{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);margin-top:6px}
+.abertura p{font-size:clamp(1rem,.95rem + .3vw,1.125rem);color:var(--muted);max-width:46ch;margin:0}
 
 /* ---------- projetos ---------- */
-.projetos{padding-bottom:var(--s8)}
-.projeto{
-  display:grid;gap:var(--s5);align-items:center;
-  padding-block:var(--s7);border-top:1px solid var(--line);
-}
-@media (min-width:860px){
-  .projeto{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s7)}
-  .projeto:nth-child(even) .tela{order:2}
-  .projeto:nth-child(even) .sobre{order:1}
-}
+.projetos{padding-bottom:var(--s7)}
+.projeto{padding-bottom:var(--s8)}
+@media (min-width:860px){.projeto{padding-bottom:var(--s9)}}
+
 .tela{
-  min-width:0;border-radius:var(--radius);overflow:hidden;
-  border:1px solid var(--line);background:var(--dark);
-  box-shadow:0 30px 60px -40px rgba(109,94,240,.5);
+  display:block;border-radius:var(--radius);overflow:hidden;background:var(--dark);
+  border:1px solid var(--line);box-shadow:0 30px 70px -46px rgba(20,20,20,.55);
   transition:transform var(--transition),box-shadow var(--transition);
 }
 .tela img{width:100%;height:auto}
-a.tela:hover{transform:translateY(-6px);box-shadow:0 40px 70px -38px rgba(109,94,240,.6)}
+.tela:hover{transform:translateY(-5px);box-shadow:0 44px 80px -44px rgba(109,94,240,.55)}
 
-.sobre{min-width:0}
-.indice{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.16em;color:var(--brand-text)}
-.segmento{
-  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
-  display:inline-block;margin:var(--s3) 0 var(--s3);
+/* ficha técnica: três colunas de dado, sem prosa */
+.ficha{
+  display:grid;gap:var(--s4);align-items:start;
+  padding-top:var(--s5);margin-top:var(--s5);border-top:1px solid var(--line);
 }
-h2{
-  font-family:var(--font-heading);font-weight:700;letter-spacing:-.03em;line-height:1.1;
-  font-size:clamp(1.625rem,1.35rem + 1.35vw,2.25rem);margin:0 0 var(--s3);
+@media (min-width:720px){
+  .ficha{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;
+    gap:var(--s5);align-items:center}
 }
-.sobre p{color:var(--muted);margin:0 0 var(--s4);max-width:46ch}
+.titulo{min-width:0}
+.indice{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.16em;
+  color:var(--brand-text);margin-bottom:var(--s2)}
+h2{font-family:var(--font-heading);font-weight:700;letter-spacing:-.03em;line-height:1.1;
+  font-size:clamp(1.5rem,1.3rem + 1vw,2rem);margin:0}
+.dado{min-width:0}
+.dado dt{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.dado dd{margin:0;font-size:.9375rem;font-weight:500}
 .visitar{
-  display:inline-flex;align-items:center;gap:10px;min-height:44px;
-  font-family:var(--font-heading);font-weight:600;text-decoration:none;
-  color:var(--brand-text);border-bottom:2px solid transparent;
-  transition:border-color var(--transition),gap var(--transition);
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;
+  font-family:var(--font-heading);font-weight:600;font-size:.9375rem;text-decoration:none;
+  color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 22px;
+  background:var(--surface);
+  transition:border-color var(--transition),color var(--transition),gap var(--transition);
 }
-.visitar:hover{border-color:var(--brand-text);gap:16px}
+.visitar:hover{border-color:var(--brand);color:var(--brand-text);gap:14px}
 .visitar svg{flex-shrink:0}
 
 /* ---------- fechamento ---------- */
 .fechamento{
   background:var(--dark);color:#fff;border-radius:var(--radius-xl);
-  padding:var(--s7) var(--s5);margin-bottom:var(--s8);text-align:center;
-  position:relative;overflow:hidden;
+  padding:var(--s7) var(--s5);margin-bottom:var(--s8);
+  position:relative;overflow:hidden;text-align:center;
 }
 @media (min-width:860px){.fechamento{padding:var(--s8) var(--s7)}}
-.fechamento::before{
-  content:"";position:absolute;inset:0;z-index:0;
-  background:radial-gradient(60% 55% at 80% 0%,rgba(109,94,240,.5),transparent 62%),
-    radial-gradient(50% 45% at 0% 100%,rgba(215,250,60,.12),transparent 60%);
-}
+.fechamento::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(60% 55% at 80% 0%,rgba(109,94,240,.46),transparent 62%),
+    radial-gradient(50% 45% at 0% 100%,rgba(215,250,60,.1),transparent 60%)}
 .fechamento > *{position:relative;z-index:1}
-.fechamento h2{margin-bottom:var(--s3)}
+.fechamento h2{margin-bottom:var(--s5)}
 .fechamento em{color:#A79CFF}
-.fechamento p{color:rgba(255,255,255,.72);max-width:46ch;margin:0 auto var(--s5)}
-.botao{
-  display:inline-flex;align-items:center;gap:12px;
-  background:var(--lime);color:var(--ink);text-decoration:none;
-  font-family:var(--font-heading);font-weight:600;font-size:1rem;
+.acoes{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:center;align-items:center}
+.botao{display:inline-flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);
+  text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:1rem;
   padding:16px 32px;border-radius:999px;min-height:48px;
-  transition:background var(--transition),transform var(--transition);
-}
+  transition:background var(--transition),transform var(--transition)}
 .botao:hover{background:#BFE01F;transform:scale(1.02)}
-.preco{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;
-  text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:var(--s4)}
+.secundario{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;
+  color:rgba(255,255,255,.82);text-decoration:none;font-weight:500;
+  border:1px solid rgba(255,255,255,.26);border-radius:999px;
+  transition:background var(--transition),border-color var(--transition)}
+.secundario:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)}
 
 footer{border-top:1px solid var(--line);padding-block:var(--s5);color:var(--muted);font-size:.875rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between}
 footer a{color:var(--brand-text);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 footer a:hover{text-decoration:underline}
 
-/* ---------- entrada no scroll ---------- */
 .revela{opacity:0;transform:translateY(22px);
   transition:opacity 600ms ease-out,transform 600ms ease-out}
 .revela.visivel{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .revela{opacity:1;transform:none;transition:none}
-  a.tela:hover{transform:none}
+  .tela:hover{transform:none}
 }
 </style>
 </head>
@@ -229,14 +211,8 @@ footer a:hover{text-decoration:underline}
   <section class="abertura">
     <div class="wrap">
       <p class="etiqueta revela">Portfólio</p>
-      <h1 class="revela">Trabalho entregue, <em>no ar</em>, funcionando.</h1>
-      <p class="lead revela">Construtora, advocacia, evento internacional, curso e mentoria. Segmentos que não têm nada a ver um com o outro — e é esse o ponto: cada site é feito a partir do que a empresa faz e de quem é o cliente dela.</p>
-
-      <div class="resumo revela">
-        <div><b>5</b><span>projetos no ar</span></div>
-        <div><b>2 dias</b><span>prazo de entrega</span></div>
-        <div><b>R$ 500</b><span>pagamento único</span></div>
-      </div>
+      <h1 class="revela">Projetos <em>no ar</em>.</h1>
+      <p class="revela">Sites desenvolvidos para empresas e profissionais de diferentes segmentos. Clique em qualquer um para abrir.</p>
     </div>
   </section>
 
@@ -245,64 +221,60 @@ footer a:hover{text-decoration:underline}
 
       <article class="projeto revela">
         <a class="tela" href="https://mb2incorporacoes.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site da MB2 Incorporações em nova aba">
-          <img src="shots/mb2-incorporacoes.jpg" alt="Primeira tela do site da MB2 Incorporações, com foto de um empreendimento de alto padrão" width="860" height="400" loading="lazy">
+          <img src="shots/mb2-incorporacoes.jpg" alt="Primeira tela do site da MB2 Incorporações" width="860" height="400" loading="lazy">
         </a>
-        <div class="sobre">
-          <span class="indice">01</span>
-          <span class="segmento">Construtora</span>
-          <h2>MB2 Incorporações</h2>
-          <p>Quem procura imóvel de alto padrão não quer ler um manual — quer ver. A primeira tela entrega o empreendimento em foto grande, uma frase só e o contato logo abaixo. O site inteiro trabalha pra sustentar esse mesmo nível.</p>
+        <div class="ficha">
+          <div class="titulo"><span class="indice">01</span><h2>MB2 Incorporações</h2></div>
+          <dl class="dado"><dt>Segmento</dt><dd>Incorporação imobiliária</dd></dl>
+          <dl class="dado"><dt>Entrega</dt><dd>Site institucional</dd></dl>
           <a class="visitar" href="https://mb2incorporacoes.com.br/" target="_blank" rel="noopener noreferrer">
             Ver o site
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </article>
 
       <article class="projeto revela">
         <a class="tela" href="https://tobaradvogados.com.br/direitoseguro/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site do Tobar Advogados em nova aba">
-          <img src="shots/tobar-advogados.jpg" alt="Primeira tela do site do Tobar Advogados, especializado em direito securitário" width="860" height="412" loading="lazy">
+          <img src="shots/tobar-advogados.jpg" alt="Primeira tela do site do Tobar Advogados" width="860" height="412" loading="lazy">
         </a>
-        <div class="sobre">
-          <span class="indice">02</span>
-          <span class="segmento">Advocacia</span>
-          <h2>Tobar Advogados</h2>
-          <p>Direito securitário é assunto que a pessoa procura no pior momento. O site vai direto ao ponto na abertura e, logo em seguida, responde as três dúvidas que decidem a escolha de um escritório: experiência, clareza e reputação.</p>
+        <div class="ficha">
+          <div class="titulo"><span class="indice">02</span><h2>Tobar Advogados</h2></div>
+          <dl class="dado"><dt>Segmento</dt><dd>Advocacia</dd></dl>
+          <dl class="dado"><dt>Entrega</dt><dd>Página de captação</dd></dl>
           <a class="visitar" href="https://tobaradvogados.com.br/direitoseguro/" target="_blank" rel="noopener noreferrer">
             Ver o site
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </article>
 
       <article class="projeto revela">
         <a class="tela" href="https://eua.cursosrevolution.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site do Revolution EUA em nova aba">
-          <img src="shots/revolution-eua.jpg" alt="Primeira tela do site do Revolution EUA, sobre uma imersão de estética em Boston" width="860" height="410" loading="lazy">
+          <img src="shots/revolution-eua.jpg" alt="Primeira tela do site do Revolution EUA" width="860" height="410" loading="lazy">
         </a>
-        <div class="sobre">
-          <span class="indice">03</span>
-          <span class="segmento">Imersão internacional</span>
-          <h2>Revolution EUA</h2>
-          <p>Uma imersão de estética em Boston precisa vender o destino antes de vender o curso. A abertura coloca Harvard e a bandeira americana na frente, porque é isso que faz a pessoa parar — a grade vem depois, quando ela já quer ir.</p>
+        <div class="ficha">
+          <div class="titulo"><span class="indice">03</span><h2>Revolution EUA</h2></div>
+          <dl class="dado"><dt>Segmento</dt><dd>Educação</dd></dl>
+          <dl class="dado"><dt>Entrega</dt><dd>Página de inscrição</dd></dl>
           <a class="visitar" href="https://eua.cursosrevolution.com/" target="_blank" rel="noopener noreferrer">
             Ver o site
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </article>
 
       <article class="projeto revela">
         <a class="tela" href="https://fullfaceglobal.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site do Full Face Global em nova aba">
-          <img src="shots/full-face-global.jpg" alt="Primeira tela do site do Full Face Global, com data e local do evento" width="860" height="412" loading="lazy">
+          <img src="shots/full-face-global.jpg" alt="Primeira tela do site do Full Face Global" width="860" height="412" loading="lazy">
         </a>
-        <div class="sobre">
-          <span class="indice">04</span>
-          <span class="segmento">Evento</span>
-          <h2>Full Face Global</h2>
-          <p>Site de evento tem uma função acima de todas: data, cidade e local visíveis sem rolar a tela. Aqui isso aparece já na abertura, junto da programação e dos patrocinadores — tudo que decide a inscrição, antes do primeiro scroll.</p>
+        <div class="ficha">
+          <div class="titulo"><span class="indice">04</span><h2>Full Face Global</h2></div>
+          <dl class="dado"><dt>Segmento</dt><dd>Evento</dd></dl>
+          <dl class="dado"><dt>Entrega</dt><dd>Site de evento</dd></dl>
           <a class="visitar" href="https://fullfaceglobal.com.br/" target="_blank" rel="noopener noreferrer">
             Ver o site
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </article>
@@ -311,14 +283,13 @@ footer a:hover{text-decoration:underline}
         <a class="tela" href="https://carlamosselaar.com.br/mentoria" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site da mentoria da Carla Mosselaar em nova aba">
           <img src="shots/carla-mosselaar.jpg" alt="Primeira tela do site da mentoria da Carla Mosselaar" width="860" height="414" loading="lazy">
         </a>
-        <div class="sobre">
-          <span class="indice">05</span>
-          <span class="segmento">Mentoria</span>
-          <h2>Carla Mosselaar</h2>
-          <p>Em mentoria, quem vende é a pessoa. O site foi montado em volta disso: presença, tom claro e um caminho curto até a conversa, sem o excesso de etapa que costuma afastar quem já estava decidido.</p>
+        <div class="ficha">
+          <div class="titulo"><span class="indice">05</span><h2>Carla Mosselaar</h2></div>
+          <dl class="dado"><dt>Segmento</dt><dd>Mentoria</dd></dl>
+          <dl class="dado"><dt>Entrega</dt><dd>Página de captação</dd></dl>
           <a class="visitar" href="https://carlamosselaar.com.br/mentoria" target="_blank" rel="noopener noreferrer">
             Ver o site
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </article>
@@ -328,28 +299,29 @@ footer a:hover{text-decoration:underline}
 
   <section class="wrap">
     <div class="fechamento revela">
-      <h2>O próximo <em>pode ser o seu</em>.</h2>
-      <p>Me manda o que sua empresa faz e eu te digo, sem compromisso, como ficaria o site dela.</p>
-      <a class="botao" href="https://wa.me/5521996891354?text=Ol%C3%A1,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20servi%C3%A7o%20de%20Landing%20Page." data-zap>
-        Falar no WhatsApp
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <span class="preco">R$ 500 · pagamento único · no ar em 2 dias</span>
+      <h2>Vamos conversar sobre <em>o seu</em>.</h2>
+      <div class="acoes">
+        <a class="botao" href="https://wa.me/5521996891354?text=Ol%C3%A1,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20servi%C3%A7o%20de%20Landing%20Page.">
+          Falar no WhatsApp
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="secundario" href="../">Conhecer o serviço</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Criar Estúdio — sites profissionais em 2 dias.</span>
-    <a href="../">Conhecer o serviço →</a>
+    <span>© 2026 Criar Estúdio</span>
+    <a href="../">estudiocriar.online →</a>
   </div>
 </footer>
 
 <script>
 (function () {
-  /* Entrada no scroll. Sem IntersectionObserver (ou com movimento reduzido),
-     tudo já nasce visível — a página nunca depende do JS para ser lida. */
+  /* Entrada no scroll. Sem IntersectionObserver, ou com movimento reduzido,
+     tudo nasce visível: a página nunca depende do JS para ser lida. */
   var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var alvos = document.querySelectorAll('.revela');
 
@@ -360,12 +332,12 @@ footer a:hover{text-decoration:underline}
       itens.forEach(function (i) {
         if (i.isIntersecting) { i.target.classList.add('visivel'); obs.unobserve(i.target); }
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.06 });
     alvos.forEach(function (el) { obs.observe(el); });
   }
 
-  /* Conversão: aqui também o clique é o evento, com a origem marcada como
-     portfolio para dar pra separar do que vem da página de vendas. */
+  /* O clique daqui sai marcado como portfolio, para separar no painel da
+     Meta o que veio desta página do que veio da página de vendas. */
   document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
     link.addEventListener('click', function () {
       if (typeof window.fbq === 'function') {
